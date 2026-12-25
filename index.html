@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sploosh! — Fruit Ice, Done Loud</title>
+<meta name="description" content="Sploosh concept: real-fruit ice bars in a chocolate shell. Passion fruit, raspberry, mango and more.">
+
+<style>
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo.ttf);font-weight:100 900}
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo-italic.ttf);font-style:italic;font-weight:100 900}
+@font-face{font-family:Inter;src:url(assets/fonts/inter.ttf);font-weight:100 900}
+
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:#2a0a5e;background:#1c0640;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Archivo,system-ui,sans-serif}
+img{display:block;max-width:100%}
+.hero{background:radial-gradient(900px 600px at 85% 10%,#fff36b,#ffe600 60%);position:relative;overflow:hidden;transition:background .5s}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,5vw,60px);position:relative;z-index:5}
+.logo{font-weight:900;font-style:italic;font-size:32px;color:#2a0a5e;letter-spacing:-1px}
+.links{display:flex;gap:32px}.links a{color:#2a0a5e;text-decoration:none;font-weight:700;font-size:14px}
+.box-btn{background:#2a0a5e;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center}
+.box-btn b{background:#ff2e88;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:12px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;padding:26px clamp(20px,5vw,60px) 54px;align-items:center;position:relative;z-index:2}
+.kicker{font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.mega{font-weight:900;font-size:clamp(58px,9.5vw,138px);line-height:.92;letter-spacing:-2px;color:#3b0f8f;text-transform:uppercase;margin:14px 0 18px}
+.hero-copy p{font-size:17px;line-height:1.55;max-width:440px;color:#4a2a7a;font-weight:500}
+.buy{display:flex;gap:14px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.qty{display:flex;align-items:center;gap:16px;border:2px solid #2a0a5e;border-radius:999px;padding:10px 18px;font-weight:800}
+.qty button{background:none;border:0;font-size:20px;font-weight:900;cursor:pointer;color:#2a0a5e}
+.add{background:#3b0f8f;color:#fff;border:0;border-radius:999px;padding:16px 30px;font-weight:800;font-size:15px;cursor:pointer;transition:.25s}
+.add:hover{background:#ff2e88;transform:translateY(-2px)}
+.hero-img{position:relative;justify-self:center}
+.hero-img img{width:min(430px,86vw);height:540px;object-fit:cover;border-radius:36px;transform:rotate(3deg);box-shadow:0 40px 80px rgba(90,40,0,.35);transition:.4s}
+.sticker{position:absolute;top:26px;left:-26px;background:#ff2e88;color:#fff;font-family:Archivo;font-weight:900;font-size:14px;text-align:center;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;transform:rotate(-14deg);line-height:1.15;box-shadow:0 14px 30px rgba(255,46,136,.45);z-index:3}
+.flavours{display:flex;gap:16px;align-items:center;padding:0 clamp(20px,5vw,60px) 46px;position:relative;z-index:2;flex-wrap:wrap}
+.flavours span{font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.thumb{width:74px;height:74px;border-radius:20px;overflow:hidden;border:3px solid transparent;cursor:pointer;padding:0;background:none;transition:.2s}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.active{border-color:#3b0f8f;transform:translateY(-5px) rotate(-3deg)}
+.marquee{background:#2a0a5e;color:#ffe600;overflow:hidden;padding:16px 0;transform:rotate(-1.2deg) scale(1.02)}
+.marquee div{white-space:nowrap;font-family:Archivo;font-weight:900;font-size:22px;animation:mq 18s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px clamp(20px,5vw,60px)}
+.white{background:#fffdf4}
+.sec-head{margin-bottom:44px}.sec-head h2{font-size:clamp(36px,5vw,62px);letter-spacing:-1px;line-height:1;text-transform:uppercase}
+.sec-head p{color:#6b5a8a;margin-top:14px;max-width:520px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 16px 40px rgba(42,10,94,.10);transition:.3s}
+.card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.card img{height:280px;width:100%;object-fit:cover}
+.card-body{padding:24px}.card-body h3{font-size:23px;text-transform:uppercase}
+.card-body p{color:#6b5a8a;font-size:14px;line-height:1.55;margin:8px 0 18px}
+.price-row{display:flex;justify-content:space-between;align-items:center}
+.price{font-family:Archivo;font-weight:900;font-size:20px}
+.mini{background:#ffe600;border:0;border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer;color:#2a0a5e}
+.mini:hover{background:#ff2e88;color:#fff}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;background:#3b0f8f;color:#fff}
+.split img{border-radius:32px;height:480px;width:100%;object-fit:cover;transform:rotate(-2deg)}
+.split h2{font-size:clamp(36px,5vw,60px);line-height:1;text-transform:uppercase}
+.split h2 span{color:#ffe600}
+.split p{color:#d9ccff;line-height:1.7;margin:20px 0}
+.split li{margin:10px 0 10px 20px;color:#efe9ff;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{background:#fff;border-radius:28px;padding:34px;box-shadow:0 16px 40px rgba(42,10,94,.08)}
+.step b{font-family:Archivo;font-size:52px;color:#ff2e88;display:block}
+.step h3{font-size:21px;margin:10px 0}.step p{color:#6b5a8a;line-height:1.6;font-size:14px}
+.cta{background:#ff2e88;color:#fff;text-align:center}
+.cta h2{font-size:clamp(40px,7vw,84px);text-transform:uppercase;line-height:.95}
+.cta p{margin:18px 0 30px;font-weight:600}
+.cta .add{background:#2a0a5e}
+footer{background:#1c0640;color:#b7a6dd;padding:44px clamp(20px,5vw,60px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+footer .logo{color:#ffe600}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:#2a0a5e;color:#fff;padding:15px 26px;border-radius:999px;font-weight:700;transition:.35s;z-index:50}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:1}
+@media(max-width:900px){.links{display:none}.hero-grid{grid-template-columns:1fr}.hero-img img{height:420px}.cards,.steps{grid-template-columns:1fr}.split{grid-template-columns:1fr}.split img{height:340px}.sticker{left:2px}}
+</style></head><body>
+<header class="hero" id="hero">
+<nav><div class="logo">Sploosh!</div>
+<div class="links"><a href="#flavours">Flavours</a><a href="#story">Our story</a><a href="#delivery">Delivery</a></div>
+<button class="box-btn">My box <b id="boxCount">0</b></button></nav>
+
+<div class="hero-grid">
+<div class="hero-copy">
+<div class="kicker" id="kicker">Fruit ice — £3.50</div>
+<h1 class="mega" id="mega">Passion<br>Fruit</h1>
+<p id="desc">Tart passion fruit in a juicy seeded centre and a snappy shell of 70% dark chocolate. Real fruit, nothing weird.</p>
+<div class="buy">
+<div class="qty"><button id="minus">−</button><span id="qty">1</span><button id="plus">+</button></div>
+<button class="add" id="addBtn">Add to box · £3.50</button>
+</div></div>
+<div class="hero-img"><div class="sticker">BEST<br>SELLER</div>
+<img id="heroImg" src="assets/hero-cone.jpg" alt="Sploosh ice cream held against a yellow wall"></div>
+</div>
+
+<div class="flavours"><span>Pick a flavour →</span>
+<button class="thumb active" data-f="0"><img src="assets/hero-cone.jpg" alt="Passion fruit"></button>
+<button class="thumb" data-f="1"><img src="assets/berry-bar.jpg" alt="Wild berry"></button>
+<button class="thumb" data-f="2"><img src="assets/raspberry.jpg" alt="Raspberry"></button>
+<button class="thumb" data-f="3"><img src="assets/choco.jpg" alt="Double chocolate"></button>
+<button class="thumb" data-f="4"><img src="assets/melon.jpg" alt="Watermelon"></button>
+</div>
+</header>
+
+<div class="marquee"><div>REAL FRUIT ✦ NO WEIRD STUFF ✦ SNAPPY CHOCOLATE SHELL ✦ DELIVERED FROZEN ✦ REAL FRUIT ✦ NO WEIRD STUFF ✦ SNAPPY CHOCOLATE SHELL ✦ DELIVERED FROZEN ✦&nbsp;</div></div>
+
+<section class="white" id="flavours">
+<div class="sec-head reveal"><h2>The loud<br>flavours</h2><p>Five bars, zero beige. Every Sploosh starts as real fruit, gets a juicy centre, then a proper chocolate snap.</p></div>
+<div class="cards">
+<article class="card reveal"><img src="assets/cones.jpg" alt="Colourful ice cream cones"><div class="card-body"><h3>The Full Scoop Box</h3><p>All five flavours, two of each. The fastest way to find your favourite.</p><div class="price-row"><span class="price">£29.00</span><button class="mini" data-name="The Full Scoop Box">Add</button></div></div></article>
+<article class="card reveal"><img src="assets/sprinkle.jpg" alt="Sprinkle-covered ice cream bowl"><div class="card-body"><h3>Birthday Sprinkle</h3><p>Vanilla bean centre, white chocolate shell, an unreasonable amount of sprinkles.</p><div class="price-row"><span class="price">£3.50</span><button class="mini" data-name="Birthday Sprinkle">Add</button></div></div></article>
+<article class="card reveal"><img src="assets/mango.jpg" alt="Fresh mango"><div class="card-body"><h3>Mango Tango</h3><p>Alphonso mango with a squeeze of lime. Sunshine, but make it a bar.</p><div class="price-row"><span class="price">£3.50</span><button class="mini" data-name="Mango Tango">Add</button></div></div></article>
+</div></section>
+
+<section class="split" id="story">
+<img src="assets/fruit.jpg" alt="Fresh fruit and chocolate" class="reveal">
+<div class="reveal"><h2>Fruit first.<br><span>Always.</span></h2>
+<p>We started Sploosh because fruit ice deserved better than flavoured sugar water. So we pack real fruit into every centre and wrap it in chocolate that actually snaps.</p>
+<ul><li>Real fruit in every bar — no concentrates</li><li>70% dark chocolate shells, fairly traded</li><li>No artificial colours, ever</li><li>Compostable wrappers</li></ul></div>
+</section>
+
+<section class="white" id="delivery">
+<div class="sec-head reveal"><h2>Frozen to<br>your door</h2></div>
+<div class="steps">
+<div class="step reveal"><b>01</b><h3>Build your box</h3><p>Pick 6, 12 or 24 bars. Mix flavours however you like — we won't judge.</p></div>
+<div class="step reveal"><b>02</b><h3>We freeze &amp; pack</h3><p>Dry-ice packed and shipped the same day, so bars arrive properly frozen.</p></div>
+<div class="step reveal"><b>03</b><h3>Sploosh responsibly</h3><p>Straight from freezer to face. Best within 10 minutes of opening the box.</p></div>
+</div></section>
+
+<section class="cta"><h2>Ready to<br>sploosh?</h2>
+<p>First box? 20% off with code SPLASH20.</p>
+<button class="add" data-name="Starter Box">Build my box →</button></section>
+
+<footer><div><div class="logo">Sploosh!</div><p style="margin-top:8px">Fruit ice, done loud.</p></div>
+<div>Flavours · Our story · Delivery</div>
+<div>Concept demo website by Riyadreacts — not a real store.</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const flavours=[
+{name:'Passion<br>Fruit',price:3.50,img:'assets/hero-cone.jpg',desc:'Tart passion fruit in a juicy seeded centre and a snappy shell of 70% dark chocolate. Real fruit, nothing weird.',bg:'radial-gradient(900px 600px at 85% 10%,#fff36b,#ffe600 60%)'},
+{name:'Wild<br>Berry',price:3.50,img:'assets/berry-bar.jpg',desc:'Blackberry and blackcurrant swirled into a deep purple centre, wrapped in dark chocolate.',bg:'radial-gradient(900px 600px at 85% 10%,#ffd7ec,#ffb3d9 60%)'},
+{name:'Raspberry<br>Ripple',price:3.25,img:'assets/raspberry.jpg',desc:'Whole raspberries folded through creamy fruit ice. Tart, pink, impossible to eat quietly.',bg:'radial-gradient(900px 600px at 85% 10%,#ffe3ec,#ffc2d4 60%)'},
+{name:'Double<br>Choco',price:3.75,img:'assets/choco.jpg',desc:'Chocolate centre, chocolate shell, chocolate chunks. For the ones who came here for chocolate.',bg:'radial-gradient(900px 600px at 85% 10%,#ffe9c9,#ffd9a0 60%)'},
+{name:'Water-<br>melon',price:3.25,img:'assets/melon.jpg',desc:'Watermelon and mint, frozen at peak summer. The coldest thing we make.',bg:'radial-gradient(900px 600px at 85% 10%,#d8ffd0,#aef0a0 60%)'}];
+let cur=0,qty=1,box=0;
+const $=id=>document.getElementById(id),toast=$('toast');
+function render(){const f=flavours[cur];$('mega').innerHTML=f.name;$('desc').textContent=f.desc;
+$('heroImg').src=f.img;$('hero').style.background=f.bg;$('qty').textContent=qty;
+$('kicker').textContent='Fruit ice — £'+f.price.toFixed(2);
+$('addBtn').textContent='Add to box · £'+(f.price*qty).toFixed(2)}
+document.querySelectorAll('.thumb').forEach(t=>t.onclick=()=>{cur=+t.dataset.f;
+document.querySelectorAll('.thumb').forEach(x=>x.classList.toggle('active',x===t));render()});
+$('plus').onclick=()=>{qty=Math.min(24,qty+1);render()};
+$('minus').onclick=()=>{qty=Math.max(1,qty-1);render()};
+function added(name,n){box+=n;$('boxCount').textContent=box;
+toast.textContent=name+' added to your box 🍦';toast.classList.add('show');
+clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('show'),2400)}
+$('addBtn').onclick=()=>added(flavours[cur].name.replace('<br>',' '),qty);
+document.querySelectorAll('.mini,.cta .add').forEach(b=>b.onclick=()=>added(b.dataset.name,1));
+render();
+const revEls=[...document.querySelectorAll('.reveal')];
+function checkReveal(){revEls.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*.92)el.classList.add('in')})}
+addEventListener('scroll',checkReveal,{passive:true});addEventListener('resize',checkReveal);checkReveal();
+setTimeout(checkReveal,600);
+</script></body></html>
